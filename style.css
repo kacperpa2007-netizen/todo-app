@@ -1,9 +1,117 @@
-li {
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    padding: 20px 12px;
+}
+
+.kontener {
+    max-width: 520px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.formularz {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+#pole-zadania {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+#pole-zadania:focus {
+    border-color: #2563eb;
+}
+
+#przycisk-dodaj {
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
     cursor: pointer;
-    margin-bottom: 8px;
+}
+
+#przycisk-dodaj:hover {
+    background-color: #1d4ed8;
+}
+
+#lista-zadan {
+    list-style: none;
+}
+
+#lista-zadan li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    word-break: break-word;
+}
+
+#lista-zadan li:last-child {
+    border-bottom: none;
+}
+
+#lista-zadan li span {
+    cursor: pointer;
+    flex: 1;
+    line-height: 1.4;
 }
 
 .zrobione {
     text-decoration: line-through;
-    color: gray;
+    color: #9ca3af;
+}
+
+#lista-zadan li button {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#lista-zadan li button:hover {
+    background-color: #fecaca;
+}
+
+/* Dopasowanie na bardzo wąskie ekrany telefonów */
+@media (max-width: 400px) {
+    .kontener {
+        padding: 16px;
+        margin: 10px auto;
+    }
+
+    .formularz {
+        flex-direction: column;
+    }
 }
