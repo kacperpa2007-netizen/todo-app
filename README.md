@@ -18,3 +18,4 @@ Prosta aplikacja webowa do zarządzania listą codziennych zadań, napisana w cz
 - Podejścia opartego na stanie aplikacji — przechowywania zadań w tablicy obiektów i ponownego renderowania widoku przy każdej zmianie.
 - Zapisywania i odczytywania danych w `localStorage` z użyciem `JSON.stringify()` oraz `JSON.parse()`.
 - Podstaw responsywnego stylowania w CSS (Flexbox, `@media`) oraz pracy z Git/GitHub.
+- Local storage to dane które są zapisywane lokalnie w przeglądarce przez co można mieć do nich podgląd w DevTools i najlepiej zapistwać tam zwykłe dane nie wrażliwe bo inni by mogli mieć do nich łatwy dostęp.
