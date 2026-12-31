@@ -2,8 +2,15 @@ const poleZadania = document.getElementById("pole-zadania");
 const przyciskDodaj = document.getElementById("przycisk-dodaj");
 const listaZadan = document.getElementById("lista-zadan");
 
-// 1. Tablica przechowująca wszystkie zadania jako obiekty { tekst, zrobione }
-let zadania = [];
+const KLUCZ_ZAPISU = "mojeZadaniaTodo";
+
+// Pobierz zapisany tekst z przeglądarki; jeśli nic nie ma (null), użyj pustej tablicy []
+const zapisaneDane = localStorage.getItem(KLUCZ_ZAPISU);
+let zadania = zapisaneDane ? JSON.parse(zapisaneDane) : [];
+function zapiszZadania() {
+    localStorage.setItem(KLUCZ_ZAPISU, JSON.stringify(zadania));
+}
+
 
 // 2. Funkcja rysująca całą listę HTML od nowa na podstawie tablicy `zadania`
 function rysujListe() {
@@ -25,6 +32,7 @@ function rysujListe() {
         // Kliknięcie w tekst zmienia status zrobione (true <-> false) i odświeża widok
         tekstSpan.addEventListener("click", function () {
             zadania[index].zrobione = !zadania[index].zrobione;
+            zapiszZadania();
             rysujListe();
         });
 
@@ -36,6 +44,7 @@ function rysujListe() {
         przyciskUsun.addEventListener("click", function () {
             // Usuń 1 element na pozycji `index` z tablicy i odśwież widok
             zadania.splice(index, 1);
+            zapiszZadania();
             rysujListe();
         });
 
@@ -53,17 +62,18 @@ function dodajZadanie() {
         return;
     }
 
-    // Dodaj obiekt do tablicy zamiast bezpośrednio do HTML
     zadania.push({
         tekst: tekst,
         zrobione: false
     });
 
+    zapiszZadania();
     rysujListe();
 
     poleZadania.value = "";
     poleZadania.focus();
 }
+
 
 przyciskDodaj.addEventListener("click", dodajZadanie);
 
@@ -72,3 +82,6 @@ poleZadania.addEventListener("keydown", function (event) {
         dodajZadanie();
     }
 });
+
+rysujListe();
+
