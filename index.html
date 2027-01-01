@@ -1,30 +1,46 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista zadań</title>
+    <!-- SEO: Opis strony w wynikach wyszukiwania -->
+    <meta name="description" content="Prosta i szybka aplikacja Lista Zadań (To-Do) do zarządzania codziennymi obowiązkami w przeglądarce.">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+    <link rel="stylesheet" href="style.css">
+    <title>Lista zadań – Prosty organizer dnia</title>
 </head>
 <body>
     <main class="kontener">
-        <h1>Lista zadań</h1>
-        <div class="formularz">
-            <input type="text" id="pole-zadania" placeholder="Wpisz zadanie...">
-            <button id="przycisk-dodaj">Dodaj</button>
-        </div>
+        <header class="naglowek">
+            <h1>Lista zadań</h1>
+            <p class="podtytul">Zaplanuj swój dzień i odhaczaj postępy</p>
+        </header>
 
-        <!-- NOWE: Komunikat o pustym polu -->
-        <p id="komunikat-blad" class="komunikat-blad" hidden>Wpisz treść zadania, zanim klikniesz Dodaj.</p>
+        <section aria-label="Dodawanie nowego zadania">
+            <div class="formularz">
+                <label for="pole-zadania" class="sr-only">Treść nowego zadania</label>
+                <input type="text" id="pole-zadania" placeholder="Co masz dziś do zrobienia?" autocomplete="off">
+                <button id="przycisk-dodaj" type="button">Dodaj</button>
+            </div>
+            <!-- aria-live informuje czytniki ekranu, gdy pojawi się błąd -->
+            <p id="komunikat-blad" class="komunikat-blad" role="alert" aria-live="polite" hidden>
+                Wpisz treść zadania, zanim klikniesz Dodaj.
+            </p>
+        </section>
 
-        <!-- NOWE: Podpowiedź dla użytkownika -->
-        <p id="podpowiedz" class="podpowiedz" hidden>💡 Kliknij w treść zadania, aby oznaczyć je jako zrobione.</p>
+        <section aria-label="Twoje zadania">
+            <p id="podpowiedz" class="podpowiedz" hidden>
+                Kliknij dowolne zadanie na liście, aby je oznaczyć lub odznaczyć.
+            </p>
 
-        <ul id="lista-zadan"></ul>
+            <ul id="lista-zadan"></ul>
 
-        <!-- NOWE: Informacja przy pustej liście -->
-        <p id="pusta-lista" class="pusta-lista">Brak zadań na liście. Dodaj pierwsze powyżej!</p>
+            <div id="pusta-lista" class="pusta-lista">
+                <p>Brak zadań na liście.</p>
+                <span>Wpisz pierwsze zadanie powyżej, aby zacząć!</span>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>

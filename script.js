@@ -2,7 +2,6 @@ const poleZadania = document.getElementById("pole-zadania");
 const przyciskDodaj = document.getElementById("przycisk-dodaj");
 const listaZadan = document.getElementById("lista-zadan");
 
-// NOWE: Pobieramy nowe elementy z HTML
 const komunikatBlad = document.getElementById("komunikat-blad");
 const podpowiedz = document.getElementById("podpowiedz");
 const pustaLista = document.getElementById("pusta-lista");
@@ -16,52 +15,65 @@ function zapiszZadania() {
     localStorage.setItem(KLUCZ_ZAPISU, JSON.stringify(zadania));
 }
 
-// 2. Funkcja rysująca całą listę HTML od nowa na podstawie tablicy `zadania`
 function rysujListe() {
     listaZadan.innerHTML = "";
 
-    // NOWE: Sprawdzamy, czy tablica `zadania` jest pusta
     const czyPusta = zadania.length === 0;
-    pustaLista.hidden = !czyPusta; // Pokaż napis "Brak zadań", jeśli tablica jest pusta
-    podpowiedz.hidden = czyPusta;  // Pokaż podpowiedź tylko wtedy, gdy jest min. 1 zadanie
+    pustaLista.hidden = !czyPusta;
+    podpowiedz.hidden = czyPusta;
 
     zadania.forEach(function (zadanie, index) {
         const elementListy = document.createElement("li");
-
-        const tekstSpan = document.createElement("span");
-        tekstSpan.textContent = zadanie.tekst;
-
         if (zadanie.zrobione) {
-            tekstSpan.classList.add("zrobione");
+            elementListy.classList.add("ukonczone");
         }
 
-        tekstSpan.addEventListener("click", function () {
+        // Kontener na ikonę statusu i tekst
+        const trescDiv = document.createElement("div");
+        trescDiv.className = "zadanie-tresc";
+
+        const ikona = document.createElement("span");
+        ikona.className = "status-ikona";
+        ikona.textContent = "✓";
+        ikona.setAttribute("aria-hidden", "true");
+
+        const tekstSpan = document.createElement("span");
+        tekstSpan.className = "tekst-zadania";
+        tekstSpan.textContent = zadanie.tekst;
+
+        trescDiv.appendChild(ikona);
+        trescDiv.appendChild(tekstSpan);
+
+        // Kliknięcie całego wiersza oznacza lub odznacza zadanie
+        elementListy.addEventListener("click", function () {
             zadania[index].zrobione = !zadania[index].zrobione;
             zapiszZadania();
             rysujListe();
         });
 
+        // Przycisk usuwania
         const przyciskUsun = document.createElement("button");
+        przyciskUsun.type = "button";
+        przyciskUsun.className = "przycisk-usun";
         przyciskUsun.textContent = "Usuń";
-        przyciskUsun.style.marginLeft = "10px";
+        przyciskUsun.setAttribute("aria-label", "Usuń zadanie: " + zadanie.tekst);
 
-        przyciskUsun.addEventListener("click", function () {
+        przyciskUsun.addEventListener("click", function (event) {
+            event.stopPropagation(); // Zapobiega kliknięciu wiersza pod przyciskiem
             zadania.splice(index, 1);
             zapiszZadania();
             rysujListe();
         });
 
-        elementListy.appendChild(tekstSpan);
+        elementListy.appendChild(trescDiv);
         elementListy.appendChild(przyciskUsun);
         listaZadan.appendChild(elementListy);
     });
 }
 
-// 3. Dodawanie nowego obiektu do tablicy
 function dodajZadanie() {
     const tekst = poleZadania.value.trim();
 
-    // NOWE: Walidacja pustego pola
     if (tekst === "") {
         komunikatBlad.hidden = false;
         poleZadania.classList.add("blad-pola");
@@ -69,7 +81,6 @@ function dodajZadanie() {
         return;
     }
 
-    // NOWE: Ukrywamy błąd, gdy udało się dodać poprawne zadanie
     komunikatBlad.hidden = true;
     poleZadania.classList.remove("blad-pola");
 
@@ -85,7 +96,6 @@ function dodajZadanie() {
     poleZadania.focus();
 }
 
-// NOWE: Ukryj błąd automatycznie, gdy użytkownik zacznie coś wpisywać
 poleZadania.addEventListener("input", function () {
     if (!komunikatBlad.hidden) {
         komunikatBlad.hidden = true;

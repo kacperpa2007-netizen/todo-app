@@ -1,3 +1,16 @@
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --success: #16a34a;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,88 +18,141 @@
 }
 
 body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background-color: #f3f4f6;
-    color: #1f2937;
-    padding: 20px 12px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 32px 16px;
+    line-height: 1.5;
+}
+
+/* Ukryty opis tylko dla czytników ekranu (SEO & Accessibility) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
 }
 
 .kontener {
-    max-width: 520px;
-    margin: 30px auto;
-    background-color: #ffffff;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 540px;
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+}
+
+.naglowek {
+    text-align: center;
+    margin-bottom: 24px;
 }
 
 h1 {
-    font-size: 1.6rem;
-    margin-bottom: 18px;
-    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.podtytul {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 4px;
 }
 
 .formularz {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 12px;
 }
 
 #pole-zadania {
     flex: 1;
-    padding: 10px 12px;
+    padding: 12px 14px;
     font-size: 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    color: var(--text-main);
+    background-color: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
     outline: none;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
 #pole-zadania:focus {
-    border-color: #2563eb;
+    background-color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 #pole-zadania.blad-pola {
-    border-color: #b91c1c;
+    border-color: var(--danger);
     background-color: #fef2f2;
 }
 
 #przycisk-dodaj {
-    padding: 10px 18px;
+    padding: 12px 20px;
     font-size: 1rem;
     font-weight: 600;
-    background-color: #2563eb;
+    background-color: var(--primary);
     color: #ffffff;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
 }
 
 #przycisk-dodaj:hover {
-    background-color: #1d4ed8;
+    background-color: var(--primary-hover);
+}
+
+#przycisk-dodaj:active {
+    transform: scale(0.98);
 }
 
 .komunikat-blad {
-    color: #b91c1c;
+    color: var(--danger);
     font-size: 0.875rem;
+    font-weight: 500;
     margin-bottom: 14px;
 }
 
 .podpowiedz {
-    color: #6b7280;
-    font-size: 0.85rem;
-    margin-bottom: 10px;
-    padding-left: 4px;
+    color: var(--text-muted);
+    font-size: 0.825rem;
+    margin-bottom: 12px;
+    padding-left: 2px;
 }
 
 .pusta-lista {
-    color: #9ca3af;
     text-align: center;
-    padding: 24px 0;
-    font-size: 0.95rem;
+    padding: 36px 16px;
+    background-color: #f8fafc;
+    border: 1.5px dashed var(--border);
+    border-radius: 12px;
+    margin-top: 8px;
+}
+
+.pusta-lista p {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.pusta-lista span {
+    font-size: 0.875rem;
+    color: var(--text-muted);
 }
 
 #lista-zadan {
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 #lista-zadan li {
@@ -94,48 +160,94 @@ h1 {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 12px;
-    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+    user-select: none;
+}
+
+#lista-zadan li:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* Wiersz oznaczony jako zrobiony */
+#lista-zadan li.ukonczone {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.zadanie-tresc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
     word-break: break-word;
 }
 
-#lista-zadan li:last-child {
-    border-bottom: none;
+/* Wizualne kółko checkboxa */
+.status-ikona {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: transparent;
+    transition: all 0.2s;
 }
 
-#lista-zadan li span {
-    cursor: pointer;
-    flex: 1;
-    line-height: 1.4;
+li.ukonczone .status-ikona {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: #ffffff;
 }
 
-.zrobione {
+li.ukonczone .tekst-zadania {
     text-decoration: line-through;
-    color: #9ca3af;
+    color: var(--text-muted);
 }
 
-#lista-zadan li button {
+.przycisk-usun {
     padding: 6px 12px;
-    font-size: 0.875rem;
-    background-color: #fee2e2;
-    color: #b91c1c;
-    border: none;
-    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
     cursor: pointer;
     flex-shrink: 0;
+    transition: all 0.15s;
 }
 
-#lista-zadan li button:hover {
-    background-color: #fecaca;
+.przycisk-usun:hover {
+    background-color: var(--danger-bg);
+    color: var(--danger);
 }
 
-@media (max-width: 400px) {
+/* Responsywność na małe telefony */
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
     .kontener {
-        padding: 16px;
-        margin: 10px auto;
+        padding: 20px 16px;
+        border-radius: 12px;
     }
 
     .formularz {
         flex-direction: column;
+    }
+
+    #przycisk-dodaj {
+        width: 100%;
     }
 }
