@@ -3,12 +3,30 @@
     --primary-hover: #1d4ed8;
     --bg-page: #f1f5f9;
     --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
     --text-main: #0f172a;
     --text-muted: #64748b;
     --border: #e2e8f0;
+    --border-hover: #cbd5e1;
     --danger: #dc2626;
     --danger-bg: #fee2e2;
     --success: #16a34a;
+}
+
+/* Zmienne dla trybu ciemnego */
+body.ciemny-motyw {
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --bg-page: #0f172a;
+    --bg-card: #1e293b;
+    --bg-subtle: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --border-hover: #475569;
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --success: #22c55e;
 }
 
 * {
@@ -27,9 +45,9 @@ body {
     align-items: flex-start;
     padding: 32px 16px;
     line-height: 1.5;
+    transition: background-color 0.25s, color 0.25s;
 }
 
-/* Ukryty opis tylko dla czytników ekranu (SEO & Accessibility) */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -44,12 +62,18 @@ body {
     background-color: var(--bg-card);
     padding: 28px;
     border-radius: 16px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.25s;
 }
 
 .naglowek {
-    text-align: center;
     margin-bottom: 24px;
+}
+
+.naglowek-gora {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 h1 {
@@ -65,6 +89,27 @@ h1 {
     margin-top: 4px;
 }
 
+/* Przycisk trybu ciemnego */
+.przycisk-motyw {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.przycisk-motyw:hover {
+    border-color: var(--border-hover);
+    transform: scale(1.05);
+}
+
 .formularz {
     display: flex;
     gap: 10px;
@@ -76,7 +121,7 @@ h1 {
     padding: 12px 14px;
     font-size: 1rem;
     color: var(--text-main);
-    background-color: #f8fafc;
+    background-color: var(--bg-subtle);
     border: 1.5px solid var(--border);
     border-radius: 10px;
     outline: none;
@@ -84,14 +129,13 @@ h1 {
 }
 
 #pole-zadania:focus {
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
 #pole-zadania.blad-pola {
     border-color: var(--danger);
-    background-color: #fef2f2;
 }
 
 #przycisk-dodaj {
@@ -131,7 +175,7 @@ h1 {
 .pusta-lista {
     text-align: center;
     padding: 36px 16px;
-    background-color: #f8fafc;
+    background-color: var(--bg-subtle);
     border: 1.5px dashed var(--border);
     border-radius: 12px;
     margin-top: 8px;
@@ -161,7 +205,7 @@ h1 {
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
     cursor: pointer;
@@ -170,14 +214,13 @@ h1 {
 }
 
 #lista-zadan li:hover {
-    background-color: #f8fafc;
-    border-color: #cbd5e1;
+    background-color: var(--bg-subtle);
+    border-color: var(--border-hover);
 }
 
-/* Wiersz oznaczony jako zrobiony */
 #lista-zadan li.ukonczone {
-    background-color: #f8fafc;
-    border-color: #e2e8f0;
+    background-color: var(--bg-subtle);
+    opacity: 0.85;
 }
 
 .zadanie-tresc {
@@ -188,12 +231,11 @@ h1 {
     word-break: break-word;
 }
 
-/* Wizualne kółko checkboxa */
 .status-ikona {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    border: 2px solid #cbd5e1;
+    border: 2px solid var(--border-hover);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -220,7 +262,7 @@ li.ukonczone .tekst-zadania {
     font-weight: 500;
     background-color: transparent;
     color: var(--text-muted);
-    border: 1px solid transparent;
+    border: none;
     border-radius: 8px;
     cursor: pointer;
     flex-shrink: 0;
@@ -232,7 +274,34 @@ li.ukonczone .tekst-zadania {
     color: var(--danger);
 }
 
-/* Responsywność na małe telefony */
+/* Stopka z licznikiem i przyciskiem "Wyczyść zrobione" */
+.stopka-zadan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.przycisk-wyczysc {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.przycisk-wyczysc:hover {
+    opacity: 0.85;
+}
+
 @media (max-width: 480px) {
     body {
         padding: 16px 12px;

@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO: Opis strony w wynikach wyszukiwania -->
-    <meta name="description" content="Prosta i szybka aplikacja Lista Zadań (To-Do) do zarządzania codziennymi obowiązkami w przeglądarce.">
+    <meta name="description" content="Prosta i szybka aplikacja Lista Zadań (To-Do) z trybem ciemnym do zarządzania codziennymi obowiązkami w przeglądarce.">
     <meta name="theme-color" content="#2563eb">
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
     <link rel="stylesheet" href="style.css">
@@ -13,7 +12,12 @@
 <body>
     <main class="kontener">
         <header class="naglowek">
-            <h1>Lista zadań</h1>
+            <div class="naglowek-gora">
+                <h1>Lista zadań</h1>
+                <button id="przycisk-motyw" type="button" class="przycisk-motyw" aria-label="Przełącz tryb ciemny" title="Przełącz tryb ciemny">
+                    🌙
+                </button>
+            </div>
             <p class="podtytul">Zaplanuj swój dzień i odhaczaj postępy</p>
         </header>
 
@@ -23,7 +27,6 @@
                 <input type="text" id="pole-zadania" placeholder="Co masz dziś do zrobienia?" autocomplete="off">
                 <button id="przycisk-dodaj" type="button">Dodaj</button>
             </div>
-            <!-- aria-live informuje czytniki ekranu, gdy pojawi się błąd -->
             <p id="komunikat-blad" class="komunikat-blad" role="alert" aria-live="polite" hidden>
                 Wpisz treść zadania, zanim klikniesz Dodaj.
             </p>
@@ -35,6 +38,14 @@
             </p>
 
             <ul id="lista-zadan"></ul>
+
+            <!-- NOWE: Pasek z licznikiem i przyciskiem "Wyczyść zrobione" -->
+            <div id="stopka-zadan" class="stopka-zadan" hidden>
+                <span id="licznik-zadan">Pozostało: 0</span>
+                <button id="wyczysc-zrobione" type="button" class="przycisk-wyczysc" hidden>
+                    Wyczyść zrobione
+                </button>
+            </div>
 
             <div id="pusta-lista" class="pusta-lista">
                 <p>Brak zadań na liście.</p>
