@@ -2,7 +2,7 @@
 
 Prosta i nowoczesna aplikacja webowa do zarządzania listą codziennych zadań, napisana w czystym HTML, CSS oraz JavaScripcie (bez zewnętrznych bibliotek i frameworków). To mój pierwszy opublikowany projekt w drodze do pracy jako full-stack developer.
 
-🔗 **Wersja na żywo:** [https://github.io](https://github.io)
+🔗 **Wersja na żywo:** [https://kacperpa2007-netizen.github.io/todo-app/](https://github.io)
 
 ---
 
@@ -35,5 +35,5 @@ Prosta i nowoczesna aplikacja webowa do zarządzania listą codziennych zadań, 
 ---
 
 ## 🚀 Jak uruchomić projekt
-1. **Online:** Otwórz opublikowaną wersję bezpośrednio w przeglądarce: [https://github.io](https://github.io).
+1. **Online:** Otwórz opublikowaną wersję bezpośrednio w przeglądarce: [https://kacperpa2007-netizen.github.io/todo-app/](https://github.io).
 2. **Lokalnie:** Pobierz repozytorium na dysk i otwórz plik `index.html` w dowolnej przeglądarce (lub uruchom przez wtyczkę *Live Server* w VS Code) – projekt nie wymaga instalacji żadnych dodatkowych paczek.
