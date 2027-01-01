@@ -2,26 +2,32 @@ const poleZadania = document.getElementById("pole-zadania");
 const przyciskDodaj = document.getElementById("przycisk-dodaj");
 const listaZadan = document.getElementById("lista-zadan");
 
+// NOWE: Pobieramy nowe elementy z HTML
+const komunikatBlad = document.getElementById("komunikat-blad");
+const podpowiedz = document.getElementById("podpowiedz");
+const pustaLista = document.getElementById("pusta-lista");
+
 const KLUCZ_ZAPISU = "mojeZadaniaTodo";
 
-// Pobierz zapisany tekst z przeglądarki; jeśli nic nie ma (null), użyj pustej tablicy []
 const zapisaneDane = localStorage.getItem(KLUCZ_ZAPISU);
 let zadania = zapisaneDane ? JSON.parse(zapisaneDane) : [];
+
 function zapiszZadania() {
     localStorage.setItem(KLUCZ_ZAPISU, JSON.stringify(zadania));
 }
 
-
 // 2. Funkcja rysująca całą listę HTML od nowa na podstawie tablicy `zadania`
 function rysujListe() {
-    // Wyczyść poprzednią zawartość listy na stronie
     listaZadan.innerHTML = "";
 
-    // Przejdź przez każde zadanie w tablicy (index to jego pozycja: 0, 1, 2...)
+    // NOWE: Sprawdzamy, czy tablica `zadania` jest pusta
+    const czyPusta = zadania.length === 0;
+    pustaLista.hidden = !czyPusta; // Pokaż napis "Brak zadań", jeśli tablica jest pusta
+    podpowiedz.hidden = czyPusta;  // Pokaż podpowiedź tylko wtedy, gdy jest min. 1 zadanie
+
     zadania.forEach(function (zadanie, index) {
         const elementListy = document.createElement("li");
 
-        // Osobny element <span> na sam tekst zadania (żeby kliknięcie „Usuń” nie przekreślało)
         const tekstSpan = document.createElement("span");
         tekstSpan.textContent = zadanie.tekst;
 
@@ -29,20 +35,17 @@ function rysujListe() {
             tekstSpan.classList.add("zrobione");
         }
 
-        // Kliknięcie w tekst zmienia status zrobione (true <-> false) i odświeża widok
         tekstSpan.addEventListener("click", function () {
             zadania[index].zrobione = !zadania[index].zrobione;
             zapiszZadania();
             rysujListe();
         });
 
-        // Przycisk usuwania danego zadania
         const przyciskUsun = document.createElement("button");
         przyciskUsun.textContent = "Usuń";
         przyciskUsun.style.marginLeft = "10px";
 
         przyciskUsun.addEventListener("click", function () {
-            // Usuń 1 element na pozycji `index` z tablicy i odśwież widok
             zadania.splice(index, 1);
             zapiszZadania();
             rysujListe();
@@ -58,9 +61,17 @@ function rysujListe() {
 function dodajZadanie() {
     const tekst = poleZadania.value.trim();
 
+    // NOWE: Walidacja pustego pola
     if (tekst === "") {
+        komunikatBlad.hidden = false;
+        poleZadania.classList.add("blad-pola");
+        poleZadania.focus();
         return;
     }
+
+    // NOWE: Ukrywamy błąd, gdy udało się dodać poprawne zadanie
+    komunikatBlad.hidden = true;
+    poleZadania.classList.remove("blad-pola");
 
     zadania.push({
         tekst: tekst,
@@ -74,6 +85,13 @@ function dodajZadanie() {
     poleZadania.focus();
 }
 
+// NOWE: Ukryj błąd automatycznie, gdy użytkownik zacznie coś wpisywać
+poleZadania.addEventListener("input", function () {
+    if (!komunikatBlad.hidden) {
+        komunikatBlad.hidden = true;
+        poleZadania.classList.remove("blad-pola");
+    }
+});
 
 przyciskDodaj.addEventListener("click", dodajZadanie);
 
@@ -84,4 +102,3 @@ poleZadania.addEventListener("keydown", function (event) {
 });
 
 rysujListe();
-

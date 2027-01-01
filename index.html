@@ -9,13 +9,23 @@
 </head>
 <body>
     <main class="kontener">
-    <h1>Lista zadań</h1>
-    <div class="formularz">
-        <input type="text" id="pole-zadania" placeholder="Wpisz zadanie...">
-        <button id="przycisk-dodaj">Dodaj</button>
-    </div>
-    <ul id="lista-zadan"></ul>
-</main>
+        <h1>Lista zadań</h1>
+        <div class="formularz">
+            <input type="text" id="pole-zadania" placeholder="Wpisz zadanie...">
+            <button id="przycisk-dodaj">Dodaj</button>
+        </div>
+
+        <!-- NOWE: Komunikat o pustym polu -->
+        <p id="komunikat-blad" class="komunikat-blad" hidden>Wpisz treść zadania, zanim klikniesz Dodaj.</p>
+
+        <!-- NOWE: Podpowiedź dla użytkownika -->
+        <p id="podpowiedz" class="podpowiedz" hidden>💡 Kliknij w treść zadania, aby oznaczyć je jako zrobione.</p>
+
+        <ul id="lista-zadan"></ul>
+
+        <!-- NOWE: Informacja przy pustej liście -->
+        <p id="pusta-lista" class="pusta-lista">Brak zadań na liście. Dodaj pierwsze powyżej!</p>
+    </main>
 
     <script src="script.js"></script>
 </body>
