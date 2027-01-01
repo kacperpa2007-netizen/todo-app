@@ -1,7 +1,22 @@
+/* Naprawia ukrywanie elementów z atrybutem hidden (np. stopki przy pustej liście) */
 [hidden] {
     display: none !important;
 }
 
+/* Pole tekstowe pojawiające się podczas edycji zadania */
+.pole-edycji {
+    flex: 1;
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--primary);
+    border-radius: 6px;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
 
 :root {
     --primary: #2563eb;
