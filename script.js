@@ -40,17 +40,13 @@ function zapiszZadania() {
 }
 
 // Funkcja uruchamiająca tryb edycji dla wybranego zadania
-function wlaczEdycje(index, trescDiv, tekstSpan) {
+function wlaczEdycje(index, elementListy, etykietaLabel) {
     const aktualnyTekst = zadania[index].tekst;
 
     const inputEdycji = document.createElement("input");
     inputEdycji.type = "text";
     inputEdycji.className = "pole-edycji";
     inputEdycji.value = aktualnyTekst;
-
-    inputEdycji.addEventListener("click", function (event) {
-        event.stopPropagation();
-    });
 
     let zakonczono = false;
 
@@ -82,7 +78,7 @@ function wlaczEdycje(index, trescDiv, tekstSpan) {
 
     inputEdycji.addEventListener("blur", zapiszZmiane);
 
-    trescDiv.replaceChild(inputEdycji, tekstSpan);
+    elementListy.replaceChild(inputEdycji, etykietaLabel);
     inputEdycji.focus();
     inputEdycji.select();
 }
@@ -107,41 +103,46 @@ function rysujListe() {
             elementListy.classList.add("ukonczone");
         }
 
-        const trescDiv = document.createElement("div");
-        trescDiv.className = "zadanie-tresc";
+        const checkboxId = "zadanie-checkbox-" + index;
 
-        const ikona = document.createElement("span");
-        ikona.className = "status-ikona";
-        ikona.textContent = "✓";
-        ikona.setAttribute("aria-hidden", "true");
+        // Prawdziwy element <input type="checkbox">
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = checkboxId;
+        checkbox.className = "zadanie-checkbox";
+        checkbox.checked = zadanie.zrobione;
+
+        // Etykieta <label> połączona z checkboxem
+        const etykietaLabel = document.createElement("label");
+        etykietaLabel.htmlFor = checkboxId;
+        etykietaLabel.className = "zadanie-etykieta";
 
         const tekstSpan = document.createElement("span");
         tekstSpan.className = "tekst-zadania";
         tekstSpan.textContent = zadanie.tekst;
 
-        trescDiv.appendChild(ikona);
-        trescDiv.appendChild(tekstSpan);
+        etykietaLabel.appendChild(checkbox);
+        etykietaLabel.appendChild(tekstSpan);
 
-        // Rozróżnienie pojedynczego kliknięcia (odhacz) od podwójnego (edytuj)
-        let timerKlikniecia = null;
+        let timerZmiany = null;
 
-        elementListy.addEventListener("click", function () {
-            if (trescDiv.querySelector(".pole-edycji")) return;
-
-            clearTimeout(timerKlikniecia);
-            timerKlikniecia = setTimeout(function () {
-                zadania[index].zrobione = !zadania[index].zrobione;
+        // Zmiana stanu checkboxa (myszą lub klawiszem Spacja po najechaniu Tabem)
+        checkbox.addEventListener("change", function () {
+            clearTimeout(timerZmiany);
+            timerZmiany = setTimeout(function () {
+                zadania[index].zrobione = checkbox.checked;
                 zapiszZadania();
                 rysujListe();
             }, 220);
         });
 
-        elementListy.addEventListener("dblclick", function (event) {
-            event.stopPropagation();
-            clearTimeout(timerKlikniecia);
-            if (!trescDiv.querySelector(".pole-edycji")) {
-                wlaczEdycje(index, trescDiv, tekstSpan);
-            }
+        // Podwójne kliknięcie otwiera edycję treści zadania
+        etykietaLabel.addEventListener("dblclick", function (event) {
+            event.preventDefault();
+            clearTimeout(timerZmiany);
+            // Przywracamy stan checkboxa sprzed pierwszego kliknięcia
+            checkbox.checked = zadania[index].zrobione;
+            wlaczEdycje(index, elementListy, etykietaLabel);
         });
 
         const przyciskUsun = document.createElement("button");
@@ -150,15 +151,14 @@ function rysujListe() {
         przyciskUsun.textContent = "Usuń";
         przyciskUsun.setAttribute("aria-label", "Usuń zadanie: " + zadanie.tekst);
 
-        przyciskUsun.addEventListener("click", function (event) {
-            event.stopPropagation();
-            clearTimeout(timerKlikniecia);
+        przyciskUsun.addEventListener("click", function () {
+            clearTimeout(timerZmiany);
             zadania.splice(index, 1);
             zapiszZadania();
             rysujListe();
         });
 
-        elementListy.appendChild(trescDiv);
+        elementListy.appendChild(etykietaLabel);
         elementListy.appendChild(przyciskUsun);
         listaZadan.appendChild(elementListy);
     });
