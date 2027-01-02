@@ -83,7 +83,8 @@ function wlaczEdycje(index, elementListy, etykietaLabel) {
     inputEdycji.select();
 }
 
-function rysujListe() {
+// NOWE: Dodaliśmy opcjonalny parametr `indeksDoFokusu`, żeby przywrócić fokus na checkbox po przerysowaniu
+function rysujListe(indeksDoFokusu = null) {
     listaZadan.innerHTML = "";
 
     const czyPusta = zadania.length === 0;
@@ -105,14 +106,12 @@ function rysujListe() {
 
         const checkboxId = "zadanie-checkbox-" + index;
 
-        // Prawdziwy element <input type="checkbox">
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.id = checkboxId;
         checkbox.className = "zadanie-checkbox";
         checkbox.checked = zadanie.zrobione;
 
-        // Etykieta <label> połączona z checkboxem
         const etykietaLabel = document.createElement("label");
         etykietaLabel.htmlFor = checkboxId;
         etykietaLabel.className = "zadanie-etykieta";
@@ -126,21 +125,19 @@ function rysujListe() {
 
         let timerZmiany = null;
 
-        // Zmiana stanu checkboxa (myszą lub klawiszem Spacja po najechaniu Tabem)
         checkbox.addEventListener("change", function () {
             clearTimeout(timerZmiany);
             timerZmiany = setTimeout(function () {
                 zadania[index].zrobione = checkbox.checked;
                 zapiszZadania();
-                rysujListe();
+                // NOWE: Przekazujemy obecny `index`, aby po odświeżeniu fokus wrócił na ten sam checkbox
+                rysujListe(index);
             }, 220);
         });
 
-        // Podwójne kliknięcie otwiera edycję treści zadania
         etykietaLabel.addEventListener("dblclick", function (event) {
             event.preventDefault();
             clearTimeout(timerZmiany);
-            // Przywracamy stan checkboxa sprzed pierwszego kliknięcia
             checkbox.checked = zadania[index].zrobione;
             wlaczEdycje(index, elementListy, etykietaLabel);
         });
@@ -161,6 +158,11 @@ function rysujListe() {
         elementListy.appendChild(etykietaLabel);
         elementListy.appendChild(przyciskUsun);
         listaZadan.appendChild(elementListy);
+
+        // NOWE: Jeśli to zadanie było właśnie przełączane, ustawiamy fokus z powrotem na jego checkbox
+        if (index === indeksDoFokusu) {
+            checkbox.focus();
+        }
     });
 }
 
