@@ -8,29 +8,29 @@ Prosta i nowoczesna aplikacja webowa do zarządzania listą codziennych zadań, 
 
 ## ✨ Funkcje (Co potrafi aplikacja)
 * **Dodawanie zadań:** Przyciskiem „Dodaj” lub klawiszem `Enter` (z blokadą i komunikatem przy próbie dodania pustego pola).
-* **Oznaczanie i odznaczanie:** Kliknięcie w dowolne zadanie zmienia jego status na ukończone (przekreślenie i zielona ikona).
+* **Dostępne checkboxy i obsługa klawiatury:** Każde zadanie posiada semantyczny element `<input type="checkbox">` powiązany z `<label>`, dzięki czemu aplikację można w pełni obsługiwać bez myszy (`Tab` do nawigacji, `Spacja` do oznaczania i odznaczania zadań, wyraźny fokus `:focus-visible`).
 * **Edycja treści na żywo:** Podwójne kliknięcie w tekst zadania otwiera pole edycji (zapis klawiszem `Enter` lub kliknięciem poza pole, anulowanie klawiszem `Escape`).
 * **Zarządzanie listą:** Usuwanie pojedynczych zadań oraz zbiorczy przycisk **„Wyczyść zrobione”** wraz z licznikiem zadań do wykonania.
 * **Tryb ciemny (Dark Mode):** Przełącznik motywu jasnego/ciemnego zapamiętujący wybór użytkownika.
 * **Trwały zapis danych:** Automatyczny zapis listy zadań oraz wybranego motywu w `localStorage` przeglądarki (dane nie znikają po odświeżeniu strony).
-* **Responsywność (RWD) i dostępność:** Układ dopasowany do komputerów, tabletów oraz telefonów, wzbogacony o podstawy SEO i atrybuty ARIA.
+* **Responsywność (RWD) i SEO:** Układ dopasowany do komputerów, tabletów oraz telefonów, wzbogacony o semantyczne tagi HTML5 oraz atrybuty dostępności ARIA.
 
 ---
 
 ## 🛠️ Technologie
-* **HTML5** (semantyczna struktura, SEO, atrybuty dostępności ARIA)
-* **CSS3** (zmienne CSS `:root`, Flexbox, responsywne `@media` queries, obsługa trybu ciemnego)
-* **JavaScript (Vanilla ES6+)** (manipulacja drzewem DOM, obsługa zdarzeń, `localStorage`, `JSON.stringify` / `JSON.parse`)
-* **Git & GitHub Pages** (kontrola wersji i hosting statyczny)
+* **HTML5** (semantyczna struktura, SEO, atrybuty dostępności ARIA, powiązane elementy `<label>` i `<input type="checkbox">`)
+* **CSS3** (zmienne CSS `:root`, Flexbox, stylowanie `appearance: none` dla checkboxów, stany `:focus-visible`, responsywne `@media` queries, obsługa trybu ciemnego)
+* **JavaScript (Vanilla ES6+)** (manipulacja drzewem DOM, obsługa zdarzeń klawiatury i myszy, `localStorage`, `JSON.stringify` / `JSON.parse`)
+* **Git & GitHub Pages** (praca na gałęziach, Pull Requesty, hosting statyczny)
 
 ---
 
 ## 🧠 Czego się nauczyłem podczas tworzenia projektu
-* Manipulacji drzewem DOM (`createElement`, `appendChild`, `replaceChild`, `addEventListener`, `stopPropagation`).
+* Budowania dostępnych interfejsów (Accessibility) – zastąpienia zwykłych elementów `<span>` prawdziwymi kontrolkami formularzy (`<input type="checkbox">`), co wspiera nawigację klawiaturą oraz czytniki ekranu.
+* Manipulacji drzewem DOM (`createElement`, `appendChild`, `replaceChild`, `addEventListener`, `setTimeout` / `clearTimeout`).
 * Podejścia opartego na stanie aplikacji – przechowywania zadań w tablicy obiektów i ponownego renderowania widoku przy każdej zmianie.
 * Zapisywania i odczytywania danych oraz ustawień użytkownika w `localStorage` (pamiętając, że dane w `localStorage` są łatwe do podejrzenia w DevTools, więc nadają się wyłącznie do niepoufnych informacji).
-* Budowania spójnego systemu motywów (jasny/ciemny) za pomocą zmiennych CSS.
-* Pracy z systemem kontroli wersji Git (VS Code + terminal) oraz wdrażania aplikacji na GitHub Pages.
+* Pracy z gałęziami w Git (`feature/task-checkbox`) oraz łączenia zmian przez Pull Requesty na GitHubie.
 
 ---
 
